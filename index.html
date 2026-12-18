@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>상하이 이코노미 · 12.28–1.1</title>
-<meta name="description" content="성인 2명, 만 6살 1명. 이코노미 마일리지로 가는 상하이 4박 5일. 디즈니와 소주 포함.">
+<title>상하이 4박 5일 · 12.28–1.1</title>
+<meta name="description" content="성인 2명, 7살(만 6세) 1명. 상하이 4박 5일. 12/28 자연사 박물관, 12/29 디즈니, 12/30 소주 1박. 김포–홍차오 KE2057 · KE2058.">
 <meta name="theme-color" content="#3182F6">
-<meta property="og:title" content="상하이 이코노미 · 12.28–1.1">
-<meta property="og:description" content="디즈니 하루, 소주 하루. 김포–홍차오 OZ3615 · OZ3625.">
+<meta property="og:title" content="상하이 4박 5일 · 12.28–1.1">
+<meta property="og:description" content="자연사 박물관, 디즈니 하루, 소주 1박. 김포–홍차오 KE2057 · KE2058.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233182F6'/%3E%3Ctext x='16' y='22' font-size='16' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3E상%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -22,6 +22,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(760px,calc(100% - 40px));margin:0 auto}
+.wide{width:min(1180px,calc(100% - 40px));margin:0 auto}
 .hero{background:linear-gradient(180deg,#fff 0%,#F7FAFF 100%);padding:28px 0 22px}
 .pill{display:inline-flex;align-items:center;gap:6px;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:13px;border-radius:999px;padding:6px 12px;margin:0}
 h1{font-size:34px;line-height:1.25;letter-spacing:-.04em;margin:14px 0 8px;font-weight:800}
@@ -32,7 +33,8 @@ h1 span{color:var(--blue)}
 .stat b{display:block;font-size:22px;letter-spacing:-.03em}
 .stat span{display:block;margin-top:4px;color:var(--mute);font-size:13px}
 nav{position:sticky;top:0;z-index:5;background:rgba(242,244,246,.92);backdrop-filter:blur(12px);border-bottom:1px solid transparent}
-.navin{display:flex;gap:8px;overflow:auto;padding:10px 20px;width:min(760px,100%);margin:0 auto}
+.navin{display:flex;gap:8px;overflow:auto;padding:10px 20px;width:min(1180px,100%);margin:0 auto;scrollbar-width:none}
+.navin::-webkit-scrollbar{display:none}
 .navin a{flex:0 0 auto;background:#fff;border-radius:999px;padding:8px 12px;font-size:14px;font-weight:700;color:var(--sub)}
 .navin a:hover{color:var(--blue)}
 section{padding:8px 0 4px}
@@ -42,7 +44,7 @@ h2{font-size:22px;letter-spacing:-.03em;margin:18px 0 8px}
 .row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .kicker{font-size:13px;font-weight:700;color:var(--blue);margin:0 0 4px}
 .muted{color:var(--mute);font-size:13px}
-.tag{display:inline-block;border-radius:8px;padding:3px 8px;font-size:12px;font-weight:700}
+.tag{display:inline-block;border-radius:8px;padding:3px 8px;font-size:12px;font-weight:700;white-space:nowrap}
 .ok{background:#E8FAF2;color:#02875A}
 .no{background:#FFF0F1;color:var(--red)}
 .warn{background:#FFF4E6;color:#D96C00}
@@ -69,9 +71,11 @@ li{margin:4px 0}
 .ms li::before{content:"";position:absolute;left:0;top:19px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--line)}
 .ms li::after{content:"";position:absolute;left:5px;top:34px;bottom:-12px;width:2px;background:var(--line)}
 .ms li:last-child::after{display:none}
+.ms li.done::before{border-color:var(--green);background:var(--green)}
 .ms li.now::before{border-color:var(--blue);background:var(--blue-soft)}
 .ms li.trip::before{border-color:var(--green)}
 .ms .d{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;font-weight:800;color:var(--blue)}
+.ms li.done .d{color:var(--green)}
 .ms li.trip .d{color:var(--green)}
 .ms b{display:block;font-size:15px;letter-spacing:-.02em;margin-top:2px}
 .ms span.m{display:block;color:var(--mute);font-size:13px}
@@ -91,33 +95,70 @@ li{margin:4px 0}
 .credits a{text-decoration:underline}
 .src{font-size:12px;color:var(--mute);margin:8px 0 0}
 .src a{text-decoration:underline}
+
+/* 가로 일정표 */
+.ovhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.hint{display:none;font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:4px 10px}
+.ovcard{background:#fff;border-radius:20px;box-shadow:var(--shadow);overflow:hidden;margin:0 0 8px}
+.ovscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.ov{width:100%;min-width:1040px;border-collapse:separate;border-spacing:0;font-size:13.5px;line-height:1.45;table-layout:fixed}
+.ov th,.ov td{padding:12px 12px;border-bottom:1px solid var(--line);border-right:1px solid #F2F4F6;vertical-align:top;text-align:left;word-break:keep-all;overflow-wrap:break-word}
+.ov tr:last-child th,.ov tr:last-child td{border-bottom:0}
+.ov thead th{background:#F7FAFF;color:var(--ink);font-size:14px;font-weight:800;letter-spacing:-.02em;padding-top:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ov thead th small{display:block;color:var(--blue);font-weight:700;font-size:12px;margin-top:2px}
+.ov col.c0{width:104px}
+.ov tbody th{background:#F9FAFB;color:var(--sub);font-size:12.5px;font-weight:800;white-space:nowrap;position:sticky;left:0;z-index:2;border-right:1px solid var(--line)}
+.ov thead th:first-child{position:sticky;left:0;z-index:3;background:#F7FAFF;border-right:1px solid var(--line)}
+.ov td b{color:var(--ink)}
+.ov td .t{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.ov td.theme{font-weight:800;color:var(--ink);font-size:14px;letter-spacing:-.02em}
+.ov td.stay{font-weight:700}
+.staychip{display:inline-block;background:var(--blue-soft);color:var(--blue);border-radius:8px;padding:2px 7px;font-size:12px;font-weight:700;margin-top:3px}
+.staychip.sz{background:#E8FAF2;color:#02875A}
+.plan{display:grid;gap:6px}
+.plan div{background:#F9FAFB;border-radius:10px;padding:6px 8px}
+.plan b{color:var(--blue)}
+#suzhou td:first-child{white-space:nowrap;width:1%;padding-right:14px}
+@media(max-width:1099px){
+  .hint{display:inline-block}
+  .ov tbody th,.ov thead th:first-child{box-shadow:6px 0 10px -8px rgba(25,31,40,.35)}
+}
+@media(max-width:560px){
+  .wide{width:calc(100% - 24px)}
+  .ov{min-width:960px;font-size:13px}
+  .ov th,.ov td{padding:10px 10px}
+  .ov col.c0{width:78px}
+  .ov tbody th{white-space:normal}
+}
 @media(min-width:720px){
   h1{font-size:44px}
   .stats{grid-template-columns:repeat(4,1fr)}
   .photo{margin:0 -18px 12px}
-  .hero{padding-top:48px}
+  .hero{padding-top:40px;padding-bottom:26px}
 }
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
-    <p class="pill">이코노미만 · 2026.11.03 조회 · 아직 발권 전</p>
-    <h1>상하이 4박 5일<br><span>디즈니, 그리고 소주</span></h1>
-    <p class="sub">성인 2명, 만 6살 1명. 김포–홍차오. 12/28 저녁 도착, 1/1 저녁 출발. 비즈니스는 넣지 않았어요.</p>
+    <p class="pill">대한항공 김포–홍차오 · 2026.12.28(월) – 2027.1.1(금)</p>
+    <h1>상하이 4박 5일<br><span>박물관, 디즈니, 그리고 소주 1박</span></h1>
+    <p class="sub">성인 2명, 7살(만 6세) 1명. 12/28 오전 KE2057로 도착해 자연사 박물관, 12/29 디즈니, 12/30 소주 1박, 12/31 상하이 복귀, 1/1 오전 KE2058로 귀국.</p>
     <div class="stats">
-      <div class="stat"><b>재조회</b><span>필요 마일<br>김포–홍차오 기준 확인 필요</span></div>
-      <div class="stat"><b>재조회</b><span>세금·유류할증<br>김포–홍차오 기준 확인 필요</span></div>
+      <div class="stat"><b>KE2057</b><span>12/28 김포 08:30 출발<br>홍차오 T1 오전 도착</span></div>
+      <div class="stat"><b>KE2058</b><span>1/1 홍차오 11:00 출발<br>김포 오후 도착</span></div>
       <div class="stat"><b>12.29</b><span>디즈니 하루<br>화요일, 연휴 전</span></div>
-      <div class="stat"><b>12.30</b><span>소주 당일치기<br>고속철 약 30분</span></div>
+      <div class="stat"><b>12.30</b><span>소주 1박<br>인터컨티넨탈 쑤저우</span></div>
     </div>
   </div>
 </header>
 <nav>
   <div class="navin">
-    <a href="#milestone">마일스톤</a>
-    <a href="#money">항공</a>
+    <a href="#overview">가로 일정표</a>
     <a href="#days">일정</a>
+    <a href="#stay">숙소</a>
+    <a href="#money">항공</a>
+    <a href="#milestone">마일스톤</a>
     <a href="#disney">디즈니</a>
     <a href="#suzhou">소주</a>
     <a href="#museums">박물관</a>
@@ -127,70 +168,100 @@ li{margin:4px 0}
   </div>
 </nav>
 <main>
-  <section id="milestone">
-    <div class="wrap">
-      <h2>마일스톤</h2>
-      <p class="lead">다 <b>예정</b>이에요. 끝낸 건 아직 없어요.</p>
-      <p class="dday" id="dday"></p>
-      <div class="card ms">
-        <ol>
-          <li class="now"><div class="d"><span>11월 초</span><span class="tag warn">예정</span></div><b>항공권 예약</b><span class="m">김포–홍차오 OZ3615 · OZ3625, 마일·세금·3명 좌석 재조회 후 발권</span></li>
-          <li><div class="d"><span>11월 안</span><span class="tag warn">확인 필요</span></div><b>무비자 연장 공지 확인</b><span class="m">현재는 12/31 입국까지. 2027 공지는 아직 없어요.</span></li>
-          <li><div class="d"><span>11월 안</span><span class="tag warn">예정</span></div><b>숙소 예약</b><span class="m">2호선 징안·난징서로 쪽</span></li>
-          <li><div class="d"><span>12월 초</span><span class="tag warn">예정</span></div><b>디즈니 티켓</b><span class="m">12/29 날짜로 공식 앱에서</span></li>
-          <li><div class="d"><span>12월 초</span><span class="tag warn">예정</span></div><b>알리페이·위챗페이, eSIM</b><span class="m">디디를 알리페이에 연결. 카드 해외결제 켜기</span></li>
-          <li><div class="d"><span>12월 초</span><span class="tag warn">예정</span></div><b>환전 · 여행자 보험</b></li>
-          <li><div class="d"><span>12/15쯤</span><span class="tag warn">예정</span></div><b>소주 고속철 예매</b><span class="m">12/30 표는 보통 15일 전 오픈 · 12306 또는 트립닷컴</span></li>
-          <li><div class="d"><span>12/27 일</span><span class="tag warn">예정</span></div><b>짐 싸기, 여권 3권 확인</b><span class="m">숙소 주소 중국어 캡처</span></li>
-          <li class="trip"><div class="d"><span>12/28 월</span></div><b>출발 · 상하이 도착</b><span class="m">OZ3615 김포 16:00 – 홍차오 17:15</span></li>
-          <li class="trip"><div class="d"><span>12/29 화</span></div><b>디즈니랜드</b></li>
-          <li class="trip"><div class="d"><span>12/30 수</span></div><b>소주 당일치기</b></li>
-          <li class="trip"><div class="d"><span>12/31 목</span></div><b>오전 박물관 · 오후 관광</b><span class="m">자연사 박물관 → 점도덕 → 임시정부·톈즈팡 · 저녁 사우나</span></li>
-          <li class="trip"><div class="d"><span>1/1 금</span></div><b>귀국</b><span class="m">OZ3625 홍차오 18:15 출발 · 김포 21:20</span></li>
-        </ol>
+  <section id="overview">
+    <div class="wide">
+      <div class="ovhead">
+        <h2>한눈에 보는 4박 5일 가로 일정표</h2>
+        <span class="hint">옆으로 밀어서 보기 →</span>
       </div>
-    </div>
-  </section>
-
-  <section id="money">
-    <div class="wrap">
-      <h2>이코노미 항공</h2>
-      <p class="lead">김포 국제선 출발, 홍차오공항 T1 도착이에요. 시간은 아시아나 동계 스케줄(26.10.25–27.03.27, 매일) 기준이고, 마일리지·좌석은 다시 조회해야 해요.</p>
-      <div class="card">
-        <div class="row">
-          <div>
-            <p class="kicker">가는 편 · 12/28 월</p>
-            <strong>OZ3615 · 16:00–17:15</strong>
-            <div class="muted">김포 국제선 → 홍차오 T1 · A321 · 직항 약 2시간 15분</div>
-          </div>
-          <span class="tag warn">좌석 확인 필요</span>
+      <p class="lead">날짜별 오전·오후·저녁·숙소를 한 줄씩 모았어요. 자세한 동선은 아래 <a href="#days" style="color:var(--blue);font-weight:700">닷새 일정</a>에 있어요.</p>
+      <div class="ovcard">
+        <div class="ovscroll" tabindex="0" aria-label="4박 5일 가로 일정표, 옆으로 스크롤">
+          <table class="ov">
+            <colgroup><col class="c0"><col><col><col><col><col></colgroup>
+            <thead>
+              <tr>
+                <th scope="col">구분</th>
+                <th scope="col">Day 1 · 12/28(월)<small>도착 · 자연사 박물관</small></th>
+                <th scope="col">Day 2 · 12/29(화)<small>디즈니랜드</small></th>
+                <th scope="col">Day 3 · 12/30(수)<small>소주 이동 · 1박</small></th>
+                <th scope="col">Day 4 · 12/31(목)<small>소주 → 상하이 복귀</small></th>
+                <th scope="col">Day 5 · 1/1(금)<small>오전 귀국</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">핵심 테마</th>
+                <td class="theme">오전 도착 &amp; 상하이 자연사 박물관</td>
+                <td class="theme">상하이 디즈니랜드 종일</td>
+                <td class="theme">소주 이동 &amp; 진지후 1박</td>
+                <td class="theme">소주 여유 → 상하이 복귀 &amp; 신천지·사우나</td>
+                <td class="theme">오전 귀국</td>
+              </tr>
+              <tr>
+                <th scope="row">오전</th>
+                <td><b>KE2057</b> 김포 08:30 출발 → 홍차오 T1 도착<br>디디로 홍췐루 万象城 호텔 이동, 짐 맡기기<br>간단한 점심 (게살국수 또는 万象城·시내)</td>
+                <td><b>상하이 디즈니랜드</b> 개장에 맞춰 입장, 오전 어트랙션</td>
+                <td>홍췐루 호텔 체크아웃 (큰 캐리어 보관 여부 선택)<br>디디로 홍차오역 → 고속철로 소주 이동</td>
+                <td>인터컨티넨탈 쑤저우 조식 · 진지후 산책<br>체크아웃 → 고속철로 상하이 홍차오역 복귀<br>홍췐루 호텔 짐 맡기기·체크인</td>
+                <td>아침 일찍 기상 · 길거리 또우장 또는 호텔 조식<br>08:30 전후 체크아웃 → 홍차오 T1<br><b>KE2058</b> 홍차오 11:00 출발</td>
+              </tr>
+              <tr>
+                <th scope="row">오후</th>
+                <td><b>상하이 자연사 박물관</b> (上海自然博物馆)<span class="t">월요일 정상 개관 · 16:00 입장 마감</span></td>
+                <td><b>상하이 디즈니랜드</b> 쇼·퍼레이드, 쉬엄쉬엄</td>
+                <td><div class="plan"><div><b>①안</b> 쑤저우역 하차 → 역 짐보관 → 졸정원·평강로 → 디디로 호텔</div><div><b>②안</b> 쑤저우 원구역 하차 → 호텔 짐 맡기기 → 진지후·구시가지</div></div></td>
+                <td><b>신천지 일대</b><br>점도덕 딤섬·홍미창 점심 (따종디엔핑 원격 줄서기)<br>→ 대한민국임시정부 청사 → 톈즈팡</td>
+                <td>김포 오후 도착</td>
+              </tr>
+              <tr>
+                <th scope="row">저녁</th>
+                <td>숙소 복귀·체크인 → 홍췐루·万象城 저녁<br>일찍 휴식 (내일 디즈니 대비)</td>
+                <td>퍼레이드·불꽃놀이 (체력 보고 조절)<br>디디로 홍췐루 호텔 복귀 · 호텔 배달·야식</td>
+                <td>진지후(金鸡湖) 호수 산책 · 동방지문·수저우센터 야경<br>호텔 수영장·휴식</td>
+                <td><b>중국 대형 사우나</b> (洗浴中心) — 연말 와이탄 인파 피해 쉬기<br>홍췐루 호텔 마지막 밤 · 짐 싸기</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <th scope="row">숙소</th>
+                <td class="stay">홍췐루 万象城 연결 호텔<span class="staychip">상하이</span></td>
+                <td class="stay">홍췐루 万象城 연결 호텔<span class="staychip">상하이</span></td>
+                <td class="stay">인터컨티넨탈 쑤저우<span class="t">苏州洲际酒店 · 진지후</span><span class="staychip sz">소주</span></td>
+                <td class="stay">홍췐루 万象城 연결 호텔<span class="staychip">상하이</span></td>
+                <td class="stay">—<span class="t">귀국</span></td>
+              </tr>
+              <tr>
+                <th scope="row">이동·체크포인트</th>
+                <td>공항 → 호텔 디디 약 15~20분<br>자연사 박물관 예약 7일 전 오픈 → <b>12/21(월)</b><br>여권 원본 지참</td>
+                <td>화요일 평일, 연휴 직전 가장 한산<br>홍췐루 → 디즈니 디디 약 40~55분 또는 10호선 → 11호선<br>디즈니 티켓 미리 예매</td>
+                <td>호텔 → 홍차오역 디디 약 15~20분<br>고속철 약 25~30분<br>1박용 작은 짐만 챙기면 훨씬 편해요<br>12/30 기차표 예매</td>
+                <td>쑤저우 → 홍차오역 고속철 · 12/31 기차표 예매<br>와이탄 대신 사우나로 연말 인파 피하기</td>
+                <td>호텔 → 홍차오 T1 디디 약 15~20분<br>국제선이라 여유 있게 출발<br>여권 3권 확인</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
-      <div class="card">
-        <div class="row">
-          <div>
-            <p class="kicker">오는 편 · 1/1 금</p>
-            <strong>OZ3625 · 18:15–21:20</strong>
-            <div class="muted">홍차오 T1 → 김포 국제선 · 직항 약 2시간 5분</div>
-          </div>
-          <span class="tag warn">좌석 확인 필요</span>
-        </div>
-      </div>
-      <div class="card"><b>마일리지 · 세금: 다시 조회</b><div class="muted">이전 82,500마일 + 654,400원은 인천–푸둥 기준이라 이 노선엔 그대로 쓰지 않아요. 김포–홍차오 기준으로 3명 좌석과 함께 다시 확인해요.</div></div>
     </div>
   </section>
 
   <section id="days">
     <div class="wrap">
       <h2>닷새</h2>
-      <p class="lead">숙소는 2호선 징안·난징서로 쪽이 편해요. 디즈니도, 홍차오역 소주 열차도 한 번만 갈아타면 됩니다.</p>
+      <p class="lead">상하이는 홍췐루 万象城 연결 호텔(12/28~30 2박, 12/31~1/1 1박), 소주는 인터컨티넨탈 쑤저우(12/30~31 1박)에 묵어요. 홍췐루는 홍차오공항·홍차오역까지 디디로 약 15~20분이라 도착·기차·귀국 동선이 짧아요.</p>
       <div class="card day">
-        <div class="dayhead"><div class="date">12.28<small>월 · 도착</small></div><strong>홍차오 17:15 도착. 디즈니는 내일.</strong></div>
-        <figure class="photo"><img src="assets/img/yuyuan.webp" alt="상하이 예원" loading="lazy" decoding="async" width="1200" height="800"><figcaption>예원 · 사진 King of Hearts, CC BY-SA 4.0</figcaption></figure>
+        <div class="dayhead"><div class="date">12.28<small>월 · 도착·박물관</small></div><strong>오전 도착, 오후는 상하이 자연사 박물관.</strong></div>
+        <figure class="photo"><img src="assets/img/pvg.webp" alt="공항" loading="lazy" decoding="async" width="1200" height="800"><figcaption>공항 · Wikimedia Commons</figcaption></figure>
         <p class="label">랜드마크</p>
-        <div class="chips"><span class="chip">예원</span><span class="chip">난징동루</span><span class="chip">게살국수</span></div>
+        <div class="chips"><span class="chip">상하이 자연사 박물관</span><span class="chip">홍췐루 · 万象城</span><span class="chip">게살국수</span></div>
         <p class="label">핵심 포인트</p>
-        <ul style="margin-top:4px"><li>홍차오는 시내와 가까워요. 입국·짐 찾고 디디로 징안 숙소까지 대략 30–50분(교통 따라 다름).</li><li>지하철이면 T1은 10호선, 2호선은 T2 쪽이에요. 짐 있으면 디디가 편해요.</li><li>저녁은 숙소 근처에서 간단히, 일찍 자기.</li><li>게살국수·예원·난징동루는 남는 날로.</li></ul>
+        <ul style="margin-top:4px">
+          <li>오전: <b>KE2057</b> 김포 08:30 출발 → 홍차오 T1 도착. 입국·짐 찾고 디디로 홍췐루 万象城 호텔까지 약 15~20분. 체크인 전이면 짐을 맡기고 나와요.</li>
+          <li>점심: 간단히. 게살국수 또는 万象城·시내에서.</li>
+          <li>오후: <b>상하이 자연사 박물관</b>(징안 조각공원). 월요일은 정상 개관, 16:00 입장 마감. 과학기술관은 월요일 휴관이라 첫날은 자연사 박물관이 맞아요.</li>
+          <li>박물관은 여권 이름으로 실명 예약. 7일 전부터 열리니 <b>12/21(월)</b>에 예약해요. 입장 때 여권 원본이 필요해요.</li>
+          <li>저녁: 숙소 복귀·체크인 → 홍췐루·万象城에서 저녁, 일찍 자기.</li>
+        </ul>
       </div>
       <div class="card day">
         <div class="dayhead"><div class="date">12.29<small>화 · 디즈니</small></div><strong>상하이 디즈니랜드 하루.</strong></div>
@@ -198,37 +269,127 @@ li{margin:4px 0}
         <p class="label">랜드마크</p>
         <div class="chips"><span class="chip">상하이 디즈니랜드</span><span class="chip">인챈티드 스토리북 캐슬</span></div>
         <p class="label">핵심 포인트</p>
-        <ul style="margin-top:4px"><li>이 일정에서 가장 한산한 평일. 12/31–1/1은 피해요.</li><li>2호선 → 장쑤루역에서 11호선, 디즈니 역. 약 1시간.</li><li>개장에 맞춰 들어가고, 퍼레이드 한 번 보고 나오기.</li></ul>
-      </div>
-      <div class="card day">
-        <div class="dayhead"><div class="date">12.30<small>수 · 소주</small></div><strong>소주 당일치기. 역은 쑤저우역.</strong></div>
-        <figure class="photo two"><img src="assets/img/zhuozheng.webp" alt="쑤저우 졸정원" loading="lazy" decoding="async" width="1200" height="800"><img src="assets/img/pingjiang.webp" alt="쑤저우 평강로 운하와 돌다리" loading="lazy" decoding="async" width="1200" height="800"><figcaption>졸정원 · King of Hearts, CC BY-SA 4.0 / 평강로 · kevinmcgill, CC BY-SA 2.0</figcaption></figure>
-        <p class="label">랜드마크</p>
-        <div class="chips"><span class="chip">졸정원</span><span class="chip">평강로</span></div>
-        <p class="label">핵심 포인트</p>
-        <ul style="margin-top:4px"><li>홍차오역까지 2호선, 고속철 약 25–35분.</li><li>졸정원 하나, 평강로 산책, 샤오롱바오.</li><li>북역·공업원구역은 시내와 멀어서 안 써요.</li></ul>
-      </div>
-      <div class="card day">
-        <div class="dayhead"><div class="date">12.31<small>목 · 시내</small></div><strong>오전은 박물관, 오후는 신천지 일대 관광.</strong></div>
-        <figure class="photo two"><img src="assets/img/wukang.webp" alt="상하이 우캉맨션" loading="lazy" decoding="async" width="1200" height="800"><img src="assets/img/kpg.webp" alt="대한민국임시정부 상하이 청사 입구 현판" loading="lazy" decoding="async" width="1200" height="800"><figcaption>우캉맨션 · Suicasmo, CC0 / 임시정부 청사 현판 · Ericmetro, CC BY-SA 3.0</figcaption></figure>
-        <p class="label">랜드마크</p>
-        <div class="chips"><span class="chip">자연사 박물관</span><span class="chip">점도덕</span><span class="chip">대한민국임시정부 청사</span><span class="chip">톈즈팡</span><span class="chip">사우나</span></div>
-        <p class="label">핵심 포인트</p>
         <ul style="margin-top:4px">
-          <li>오전: 개관에 맞춰 <a href="https://maps.app.goo.gl/RDj3G4zXwix43pzB8?g_st=akt">상하이 자연사 박물관</a>(징안 조각공원)에 들어가요. 공룡·동물 전시, 아이와 2~3시간. 13호선 자연박물관역.</li>
-          <li>점심: 같은 13호선으로 마당루역까지 가서 점도덕 신천지점. 나오기 전에 따종디엔핑으로 원격 줄서기를 해 두세요.</li>
-          <li>오후: 점도덕에서 걸어서 8분인 대한민국임시정부 청사, 이어서 바로 옆 톈즈팡을 걸어요. 이 일대만 보면 이동이 거의 없어요.</li>
-          <li>우캉루는 반대 방향이라 이날은 빼 둬요. 아이가 아직 괜찮으면 그때 가서 보면 돼요.</li>
-          <li>만지고 노는 걸 더 좋아하면 오전만 푸둥 과학기술관으로 바꿔도 돼요. 두 박물관은 하루에 다 가지 않아요.</li>
-          <li>연말 와이탄 밤은 인파 통제가 있어서, 저녁은 숙소 근처 중국 사우나. 짐은 저녁에 싸 두세요.</li>
+          <li>화요일 평일, 연휴 직전 가장 한산한 날이에요. 12/31–1/1은 피해요.</li>
+          <li>홍췐루에서 디디로 약 40~55분. 지하철이면 10호선에서 11호선으로 갈아타고 디즈니역.</li>
+          <li>아침은 전날 밤 미리 주문해 둔 배달이나 간단히 먹고 개장에 맞춰 입장.</li>
+          <li>저녁은 퍼레이드·불꽃놀이를 아이 체력 보고 조절한 뒤 디디로 홍췐루 호텔 복귀. 저녁은 호텔 배달·야식.</li>
         </ul>
       </div>
       <div class="card day">
-        <div class="dayhead"><div class="date">1.1<small>금 · 출국</small></div><strong>18:15 출발. 오전은 여유.</strong></div>
+        <div class="dayhead"><div class="date">12.30<small>수 · 소주 1박</small></div><strong>소주로 가서 인터컨티넨탈 쑤저우에서 1박.</strong></div>
+        <figure class="photo two"><img src="assets/img/zhuozheng.webp" alt="쑤저우 졸정원" loading="lazy" decoding="async" width="1200" height="800"><img src="assets/img/pingjiang.webp" alt="쑤저우 평강로 운하와 돌다리" loading="lazy" decoding="async" width="1200" height="800"><figcaption>졸정원 · King of Hearts, CC BY-SA 4.0 / 평강로 · kevinmcgill, CC BY-SA 2.0</figcaption></figure>
         <p class="label">랜드마크</p>
-        <div class="chips"><span class="chip">홍차오공항 T1</span></div>
+        <div class="chips"><span class="chip">졸정원</span><span class="chip">평강로</span><span class="chip">진지후(金鸡湖)</span><span class="chip">苏州洲际酒店</span></div>
         <p class="label">핵심 포인트</p>
-        <ul style="margin-top:4px"><li>체크아웃 후 짐 맡기고 오전에 숙소 근처 산책·점심. 와이탄 게살국수도 가능.</li><li>15시쯤 숙소 출발, 홍차오 T1에 16시 전후 도착.</li></ul>
+        <ul style="margin-top:4px">
+          <li>오전: 홍췐루 호텔 체크아웃. 큰 캐리어를 호텔에 맡길지 정하고, 1박용 작은 짐만 챙기면 훨씬 편해요. 디디로 홍차오역(약 15~20분) → 고속철 약 25~30분.</li>
+          <li><b>①안 구시가지 먼저</b>: 쑤저우역(苏州站) 하차 → 역 짐보관 → 졸정원·평강로 → 디디로 인터컨티넨탈 쑤저우(약 25~35분) 체크인.</li>
+          <li><b>②안 호텔 먼저</b>: 쑤저우 원구역(苏州园区站) 하차 → 호텔(디디 약 10~15분)에 짐 맡기고 → 진지후·구시가지 이동.</li>
+          <li>저녁: 진지후 호수 산책, 동방지문·수저우센터 야경, 호텔 수영장·휴식.</li>
+        </ul>
+      </div>
+      <div class="card day">
+        <div class="dayhead"><div class="date">12.31<small>목 · 복귀·신천지</small></div><strong>소주에서 여유 있게, 상하이로 돌아와 신천지 일대와 사우나.</strong></div>
+        <figure class="photo two"><img src="assets/img/wukang.webp" alt="상하이 우캉맨션" loading="lazy" decoding="async" width="1200" height="800"><img src="assets/img/kpg.webp" alt="대한민국임시정부 상하이 청사 입구 현판" loading="lazy" decoding="async" width="1200" height="800"><figcaption>우캉맨션 · Suicasmo, CC0 / 임시정부 청사 현판 · Ericmetro, CC BY-SA 3.0</figcaption></figure>
+        <p class="label">랜드마크</p>
+        <div class="chips"><span class="chip">진지후</span><span class="chip">점도덕</span><span class="chip">대한민국임시정부 청사</span><span class="chip">톈즈팡</span><span class="chip">사우나</span></div>
+        <p class="label">핵심 포인트</p>
+        <ul style="margin-top:4px">
+          <li>오전: 인터컨티넨탈 쑤저우 조식, 진지후 여유 산책 → 체크아웃 → 고속철로 상하이 홍차오역 복귀 → 디디로 홍췐루 호텔, 짐 맡기기·체크인.</li>
+          <li>점심: <b>점도덕 신천지점</b> 딤섬·홍미창. 따종디엔핑으로 원격 줄서기를 걸어 두세요.</li>
+          <li>오후: 걸어서 <b>대한민국임시정부 청사</b>, 이어서 바로 옆 <b>톈즈팡</b>. 체력에 따라 게살국수·난징동루·예원 중 골라 넣어도 돼요.</li>
+          <li>저녁: 연말 와이탄은 인파 통제가 있어서, <b>중국 대형 사우나</b>(홍췐루·민항구 인근 또는 시내)에서 쉬어요.</li>
+          <li>홍췐루 호텔 마지막 밤. 다음 날 아침 비행기라 짐은 저녁에 싸 두세요.</li>
+        </ul>
+      </div>
+      <div class="card day">
+        <div class="dayhead"><div class="date">1.1<small>금 · 귀국</small></div><strong>11:00 출발. 아침은 짧게.</strong></div>
+        <p class="label">랜드마크</p>
+        <div class="chips"><span class="chip">또우장</span><span class="chip">홍차오공항 T1</span></div>
+        <p class="label">핵심 포인트</p>
+        <ul style="margin-top:4px">
+          <li>아침 일찍 기상. 길거리 또우장이나 호텔 조식.</li>
+          <li>08:30 전후 체크아웃 → 디디로 홍차오 T1(약 15~20분).</li>
+          <li><b>KE2058</b> 홍차오 11:00 출발 → 김포 오후 도착.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="stay">
+    <div class="wrap">
+      <h2>숙소</h2>
+      <div class="card">
+        <p class="kicker">상하이 · 12/28~30 2박, 12/31~1/1 1박</p>
+        <strong>홍췐루 万象城(상하이 믹스씨) 연결 호텔</strong>
+        <div class="muted">민항구 우중루·홍췐루 코리아타운 인접 · 10호선 쯔텅루역(紫藤路站)</div>
+        <ul>
+          <li>홍차오공항·홍차오역까지 디디 약 15~20분. 12/28 오전 도착 짐 맡기기, 12/30 소주 기차, 1/1 오전 귀국에 모두 편해요.</li>
+          <li>12/30 소주에 갈 때 큰 캐리어를 호텔에 맡길 수 있는지 체크인 때 물어봐 두세요.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="kicker">소주 · 12/30~31 1박</p>
+        <strong>인터컨티넨탈 쑤저우 · 苏州洲际酒店</strong>
+        <div class="muted">쑤저우 공업원구 진지후(金鸡湖) 호수변 · 타임스퀘어역(时代广场站, 1·8호선) 인근</div>
+        <ul>
+          <li>쑤저우 원구역(苏州园区站)에서 디디 약 10~15분, 쑤저우역(苏州站)에서 디디 약 25~35분.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="money">
+    <div class="wrap">
+      <h2>항공 · 대한항공 김포–홍차오</h2>
+      <p class="lead">김포 국제선과 홍차오공항 T1을 잇는 직항이에요. 출발 시각은 확정된 일정 기준이고, 도착 시각은 공개 운항 정보 기준이라 항공권 화면에서 한 번 더 확인해요.</p>
+      <div class="card">
+        <div class="row">
+          <div>
+            <p class="kicker">가는 편 · 12/28 월</p>
+            <strong>KE2057 · 김포 08:30 출발 → 홍차오 T1 오전 도착</strong>
+            <div class="muted">직항 약 2시간 20분 · 공개 운항 정보상 홍차오 도착은 현지 09:45 전후(공개 출발 시각은 08:25)</div>
+          </div>
+          <span class="tag ok">확정</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row">
+          <div>
+            <p class="kicker">오는 편 · 1/1 금</p>
+            <strong>KE2058 · 홍차오 11:00 출발 → 김포 오후 도착</strong>
+            <div class="muted">직항 약 2시간 5분 · 공개 운항 정보상 김포 도착은 14:00 전후(공개 출발 시각은 10:55)</div>
+          </div>
+          <span class="tag ok">확정</span>
+        </div>
+      </div>
+      <p class="src">출처: <a href="https://www.flightstats.com/v2/flight-tracker/KE/2057" rel="noopener">FlightStats KE2057</a> · <a href="https://www.flightstats.com/v2/flight-tracker/KE/2058" rel="noopener">FlightStats KE2058</a> (12월 중순 운항 기준)</p>
+    </div>
+  </section>
+
+  <section id="milestone">
+    <div class="wrap">
+      <h2>마일스톤</h2>
+      <p class="lead">항공과 숙소는 정해졌어요. 남은 건 예약·준비 항목이에요.</p>
+      <p class="dday" id="dday"></p>
+      <div class="card ms">
+        <ol>
+          <li class="done"><div class="d"><span>항공</span><span class="tag ok">확정</span></div><b>대한항공 KE2057 · KE2058</b><span class="m">12/28 김포 08:30 출발 · 1/1 홍차오 11:00 출발</span></li>
+          <li class="done"><div class="d"><span>숙소</span><span class="tag ok">확정</span></div><b>홍췐루 万象城 연결 호텔 · 인터컨티넨탈 쑤저우</b><span class="m">상하이 3박(2박 + 1박) · 소주 1박</span></li>
+          <li class="done"><div class="d"><span>12/1 발표</span><span class="tag ok">확인</span></div><b>무비자 2028년 12월 31일까지 연장</b><span class="m">한국 일반여권, 최장 30일 체류</span></li>
+          <li class="now"><div class="d"><span>지금</span><span class="tag warn">확인 필요</span></div><b>디즈니 티켓</b><span class="m">12/29(화) 날짜로 공식 앱에서</span></li>
+          <li class="now"><div class="d"><span>지금</span><span class="tag warn">확인 필요</span></div><b>소주 고속철 예매</b><span class="m">12/30 가는 편, 12/31 오는 편 · 보통 15일 전 오픈이라 두 날짜 모두 열려 있어요 · 12306 또는 트립닷컴</span></li>
+          <li><div class="d"><span>지금</span><span class="tag warn">확인 필요</span></div><b>알리페이·위챗페이, eSIM</b><span class="m">디디를 알리페이에 연결. 카드 해외결제 켜기</span></li>
+          <li><div class="d"><span>지금</span><span class="tag warn">확인 필요</span></div><b>환전 · 여행자 보험</b></li>
+          <li><div class="d"><span>12/21 월</span><span class="tag warn">예정</span></div><b>자연사 박물관 예약</b><span class="m">12/28(월) 오후 입장 · 7일 전부터 예약 가능 · 여권 번호로 실명 예약</span></li>
+          <li><div class="d"><span>12/27 일</span><span class="tag warn">예정</span></div><b>짐 싸기, 여권 3권 확인</b><span class="m">숙소 주소 중국어 캡처</span></li>
+          <li class="trip"><div class="d"><span>12/28 월</span></div><b>오전 도착 · 자연사 박물관</b><span class="m">KE2057 김포 08:30 출발 · 홍췐루 万象城 호텔</span></li>
+          <li class="trip"><div class="d"><span>12/29 화</span></div><b>디즈니랜드</b></li>
+          <li class="trip"><div class="d"><span>12/30 수</span></div><b>소주 이동 · 1박</b><span class="m">인터컨티넨탈 쑤저우</span></li>
+          <li class="trip"><div class="d"><span>12/31 목</span></div><b>소주 → 상하이 복귀 · 신천지 · 사우나</b><span class="m">점도덕 → 임시정부 청사 → 톈즈팡 · 저녁 사우나</span></li>
+          <li class="trip"><div class="d"><span>1/1 금</span></div><b>오전 귀국</b><span class="m">KE2058 홍차오 11:00 출발 · 김포 오후 도착</span></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -236,7 +397,7 @@ li{margin:4px 0}
   <section id="disney">
     <div class="wrap">
       <h2>디즈니, 여섯 살</h2>
-      <p class="lead">하루만 씁니다. 영업시간은 출발 전 공식 앱에서 다시 봐요. 연말 주말은 줄이 길어져요.</p>
+      <p class="lead">12/29(화) 하루를 씁니다. 영업시간은 출발 전 공식 앱에서 다시 봐요. 연말 주말은 줄이 길어져요.</p>
       <div class="card">
         <p class="kicker">타도 되는 것</p>
         <ul>
@@ -256,15 +417,15 @@ li{margin:4px 0}
 
   <section id="suzhou">
     <div class="wrap">
-      <h2>소주, 하루</h2>
-      <p class="lead">상하이 홍차오역에서 쑤저우역까지 고속철이 하루 종일 있어요. 가장 빠른 편은 약 23분, 보통 25–35분입니다. 2등석 편도 약 30–50위안.</p>
+      <h2>소주, 1박</h2>
+      <p class="lead">상하이 홍차오역에서 소주까지 고속철이 하루 종일 있어요. 가장 빠른 편은 약 23분, 보통 25–35분입니다. 12/30(수) 가서 12/31(목) 돌아와요.</p>
       <div class="card">
         <table>
           <tbody>
-            <tr><td>탈 역</td><td><strong>상하이 홍차오역</strong><span class="muted">2·10·17호선</span></td></tr>
-            <tr><td>내릴 역</td><td><strong>쑤저우역</strong><span class="muted">졸정원·평강로와 가까움</span></td></tr>
-            <tr><td>안 쓰는 역</td><td>쑤저우 북역, 공업원구역. 시내와 멀어요.</td></tr>
-            <tr><td>예매</td><td>12306 또는 트립닷컴. 보통 출발 15일 전 오픈. 12/30 표는 12/15쯤.</td></tr>
+            <tr><td>탈 역</td><td><strong>상하이 홍차오역</strong><span class="muted">홍췐루 호텔에서 디디 약 15~20분</span></td></tr>
+            <tr><td>쑤저우역<span class="muted" style="display:block">苏州站</span></td><td><strong>구시가지 쪽</strong><span class="muted">졸정원·평강로와 가까움 · 호텔까지 디디 약 25~35분 · ①안</span></td></tr>
+            <tr><td>원구역<span class="muted" style="display:block">苏州园区站</span></td><td><strong>호텔 쪽</strong><span class="muted">인터컨티넨탈 쑤저우까지 디디 약 10~15분 · ②안</span></td></tr>
+            <tr><td>예매</td><td>12306 또는 트립닷컴. 보통 출발 15일 전 오픈. 12/30·12/31 표 모두 지금 살 수 있어요.</td></tr>
             <tr><td>이름</td><td>여권 영문 이름 그대로. 아이 여권도 필요.</td></tr>
           </tbody>
         </table>
@@ -272,53 +433,53 @@ li{margin:4px 0}
       <div class="card">
         <p class="kicker">아이랑 코스</p>
         <ul>
-          <li>오전: 졸정원 하나면 충분. 정원 두 개는 지쳐요.</li>
+          <li>졸정원 하나면 충분. 정원 두 개는 지쳐요.</li>
           <li>점심: 역 근처나 평강로에서 면, 샤오롱바오.</li>
-          <li>오후: 평강로 운하 산책. 배 한 번이면 충분.</li>
-          <li>주자자오까지는 이날 넣지 않아요. 이동이 더 길어요.</li>
+          <li>평강로 운하 산책. 배 한 번이면 충분.</li>
+          <li>저녁·다음 날 아침은 호텔 앞 진지후 산책과 야경.</li>
+          <li>주자자오는 넣지 않아요. 이동이 더 길어요.</li>
         </ul>
       </div>
     </div>
   </section>
 
-
   <section id="museums">
     <div class="wrap">
       <h2>아이랑 박물관</h2>
-      <p class="lead">12/31은 오전에 박물관, 오후에 신천지 일대 관광으로 짜 두었어요. 7살이라면 자연사 박물관이 맞고, 과학기술관은 오전만 바꾸는 대체 일정이에요.</p>
+      <p class="lead">자연사 박물관은 <b>12/28(월) 오후</b>에 가요. 월요일은 자연사 박물관이 열고, 과학기술관은 쉬어요.</p>
       <div class="card">
-        <p class="kicker">12/31 오전 · 추천</p>
+        <p class="kicker">12/28 월 오후 · 추천</p>
         <strong>상하이 자연사 박물관 · 上海自然博物馆</strong>
         <div class="muted">上海市静安区北京西路510号, 징안 조각공원 안 · <a href="https://maps.app.goo.gl/RDj3G4zXwix43pzB8?g_st=akt">지도</a></div>
         <ul>
           <li>공룡 골격, 동물 표본, 4D 영상관. 아이와 2~4시간이면 충분해요.</li>
-          <li>9:00–17:00, 16:00 입장 마감. 화요일 휴관(법정공휴일 제외). 2026년 3월부터 휴관일이 화요일로 바뀌었어요.</li>
+          <li>9:00–17:00, 16:00 입장 마감. 화요일 휴관(법정공휴일 제외). 2026년 3월부터 휴관일이 화요일로 바뀌어 월요일은 정상 개관해요.</li>
           <li>13호선 자연박물관역, 또는 2호선 난징서로역 2번 출구.</li>
           <li>성인 30위안, 학생(1.3m 초과) 12위안. 키 1.3m 이하이거나 6세 이하면 무료.</li>
-          <li>여권 이름으로 공식 홈페이지나 위챗에서 실명 예약. 보통 7일 전(당일 포함)부터 가능해요. 연말이라 미리 받아 두세요.</li>
-          <li>오전이 끝나면 13호선으로 마당루역에 내려 점심·오후 관광으로 이어가요.</li>
+          <li>여권 이름으로 공식 홈페이지나 위챗에서 실명 예약. 보통 7일 전부터 가능해서 <b>12/21(월)</b>에 12/28 표를 예약해요. 입장 때 여권 원본 지참.</li>
         </ul>
         <p class="src">출처: <a href="https://www.snhm.org.cn/cgfw/cgzx.htm" rel="noopener">자연사 박물관 관람 안내</a></p>
       </div>
       <div class="card">
-        <p class="kicker">대체 · 체험을 더 좋아하면</p>
+        <p class="kicker">참고 · 체험형</p>
         <strong>상하이 과학기술관 · 上海科技馆</strong>
         <div class="muted">上海市浦东新区世纪大道2000号 · <a href="https://maps.app.goo.gl/tSC9BpXtpiRu9x7E7?g_st=akt">지도</a></div>
         <ul>
           <li>로봇, 우주, 항공, 실험 장치처럼 만지고 노는 전시가 많아요. 3~5시간 걸려요.</li>
           <li>9:00–17:00(영문 안내는 17:15까지), 월요일 휴관(법정공휴일 제외). 2호선 과학기술관역.</li>
           <li>성인 45위안, 학생 22위안(학생증, 6–18세 또는 1.3m 초과). 키 1.3m 이하면 무료.</li>
-          <li>12/31에 이곳으로 바꾸면 점도덕·임시정부와는 이동이 더 길어요. 자연사 박물관과 같은 날에는 가지 않아요.</li>
+          <li>이번 일정에서는 12/28(월) 휴관이고 다른 날은 디즈니·소주·복귀라 넣지 않았어요.</li>
         </ul>
         <p class="src">출처: <a href="https://en.sstm.org.cn/opening" rel="noopener">과학기술관 개방 시간</a> · <a href="https://en.sstm.org.cn/tickets/policy" rel="noopener">요금 안내</a></p>
       </div>
-      <div class="note">12/28(월)은 저녁 도착이고 과학기술관이 월요일 휴관이에요. 12/29(화)는 디즈니 날이고 자연사 박물관이 화요일 휴관이에요.</div>
+      <div class="note">12/28(월)은 자연사 박물관 개관, 과학기술관 휴관. 12/29(화)는 디즈니 날이고 자연사 박물관이 화요일 휴관이라, 박물관은 첫날 오후가 맞아요.</div>
     </div>
   </section>
+
   <section id="food">
     <div class="wrap">
       <h2>먹고 쉬기</h2>
-      <p class="lead">꼭 해 볼 네 가지예요. 가게 이름은 고덕지도(高德地图)에 한자로 붙여 넣으면 찾아져요.</p>
+      <p class="lead">꼭 해 볼 것들이에요. 가게 이름은 고덕지도(高德地图)에 한자로 붙여 넣으면 찾아져요.</p>
       <div class="card">
         <p class="kicker">12/31 점심 · 딤섬</p>
         <strong>점도덕 신천지점 · 点都德(中海环宇荟店)</strong>
@@ -326,35 +487,36 @@ li{margin:4px 0}
         <ul>
           <li>홍미창펀(红米肠) 6개 44위안. 1인 3개쯤 생각하고 주문하세요.</li>
           <li>하가우, 샤오마이, 차슈바오 같이. 찻값은 1인 8위안 따로 있어요.</li>
-          <li>예약은 안 되고, 따종디엔핑(大众点评) 앱으로 당일 원격 줄서기를 할 수 있어요. 박물관에서 나오기 전에 줄서기를 걸어 두세요.</li>
+          <li>예약은 안 되고, 따종디엔핑(大众点评) 앱으로 당일 원격 줄서기를 할 수 있어요. 신천지로 가기 전에 줄서기를 걸어 두세요.</li>
         </ul>
       </div>
       <div class="card">
-        <p class="kicker">12/28 점심 · 게살국수</p>
+        <p class="kicker">12/28 점심 또는 12/31 오후 · 게살국수</p>
         <strong>좡스룽싱 와이탄점 · 庄氏隆兴(外滩店)</strong>
         <div class="muted">上海市黄浦区四川中路156号 · 10:00–21:30 · 게살국수 약 198위안</div>
         <ul>
+          <li>12/28 도착 날 점심은 게살국수 또는 万象城·시내에서 간단히. 체력이 남으면 12/31 오후에 넣어도 돼요.</li>
           <li>제대로 고급으로 먹고 싶으면 해가대원 · 蟹家大院(广东路59号). 게살국수가 360위안 정도예요.</li>
           <li>둘 다 느끼하다는 후기가 있어서, 셋이서 한 그릇에 다른 메뉴를 같이 시키는 게 좋아요.</li>
         </ul>
       </div>
       <div class="card">
         <p class="kicker">12/31 저녁 · 중국 사우나</p>
-        <strong>숙소 근처 대형 사우나 · 洗浴中心</strong>
-        <div class="muted">와이탄 대신 쉬는 저녁</div>
+        <strong>대형 사우나 · 洗浴中心</strong>
+        <div class="muted">와이탄 대신 쉬는 저녁 · 홍췐루·민항구 인근 또는 시내</div>
         <ul>
           <li>중국 사우나는 탕, 찜질, 식사, 휴게실까지 한곳에 있어요. 아이랑은 가족 휴게 공간이 있는 곳으로요.</li>
-          <li>지점은 숙소를 정한 뒤 따종디엔핑에서 고르면 돼요.</li>
+          <li>지점은 따종디엔핑에서 숙소 근처로 고르면 돼요.</li>
         </ul>
       </div>
       <div class="card">
-        <p class="kicker">매일 아침 · 호텔 배달</p>
+        <p class="kicker">아침 · 호텔 배달</p>
         <strong>길거리 아침 · 또우장(豆浆)</strong>
-        <div class="muted">또우장에 요우티아오(油条), 찐빵·만두 같이</div>
+        <div class="muted">또우장에 요우티아오(油条), 찐빵·만두 같이 · 12/29 아침, 1/1 아침</div>
         <ul>
           <li>알리페이 안의 메이퇀(美团)·어러머(饿了么)로 주문할 수 있어요.</li>
           <li>배달은 호텔 로비에서 받는 경우가 많으니, 체크인할 때 받는 위치를 물어봐 두세요.</li>
-          <li>12/29 디즈니 날은 일찍 나가니까 전날 밤에 미리 주문해 두면 좋아요.</li>
+          <li>12/29 디즈니 날은 일찍 나가니까 전날 밤에 미리 주문해 두면 좋아요. 12/29 저녁 복귀 후 야식도 호텔 배달로.</li>
         </ul>
       </div>
       <p class="src">참고: <a href="https://www.trvlogue.com/ko/diandude-shanghai-xintiandi-dimsum" rel="noopener">점도덕 신천지 후기</a> · <a href="https://m.blog.naver.com/eat_play_love_1231/223377562698" rel="noopener">좡스룽싱 와이탄점 후기</a> · <a href="https://www.trvlogue.com/ko/cejerdary-shanghai-crab-noodles" rel="noopener">해가대원 후기</a> · 가격은 후기 작성 당시 기준이에요.</p>
@@ -365,10 +527,10 @@ li{margin:4px 0}
     <div class="wrap">
       <h2>무비자, 출국</h2>
       <div class="card">
-        <p class="kicker">12/28 입국은 기한 안</p>
-        <p class="lead">한국 일반여권 무비자는 2026년 12월 31일 24시까지 입국할 수 있고, 들어오면 최대 30일이에요. 1/1 출국은 그 30일 안입니다. 2027년 연장 공지는 11/3 기준 아직 없어요.</p>
-        <span class="tag warn">확인 필요 · 2027 연장 여부 · 대사관 02-755-0568</span>
-        <p class="src">출처: <a href="https://kr.china-embassy.gov.cn/lsfw/hzlxzyw/zgqz/202511/t20251104_11746485.htm" rel="noopener">주한 중국대사관 공지</a> · <a href="https://wb.beijing.gov.cn/en/express/202511/t20251111_4271356.html" rel="noopener">베이징시 외사판 FAQ</a></p>
+        <p class="kicker">12/28 입국 · 무비자 가능</p>
+        <p class="lead">중국은 2026년 12월 1일 한국을 포함한 49개국 대상 무비자 정책을 2028년 12월 31일까지 연장한다고 발표했어요. 한국 일반여권으로 최장 30일 체류할 수 있어 이번 여행(12/28 입국, 1/1 출국)은 무비자로 다녀올 수 있어요.</p>
+        <span class="tag ok">연장 확인 · 2028.12.31까지</span>
+        <p class="src">출처: <a href="https://kr.china-embassy.gov.cn/kor/lsfw/lszj/202612/t20261202_12071714.htm" rel="noopener">주한 중국대사관 공지</a> · <a href="https://www.yna.co.kr/view/AKR20261201162200083" rel="noopener">연합뉴스 2026.12.1</a></p>
       </div>
       <div class="card">
         <p class="kicker">결제</p>
@@ -386,15 +548,15 @@ li{margin:4px 0}
       <h2>챙길 것</h2>
       <div class="card">
         <ul>
-          <li>여권 3권. 유효기간은 체류보다 길게.</li>
-          <li>아이 상비약, 여벌 옷, 보조배터리.</li>
-          <li>디즈니 티켓, 소주 기차표, 자연사 박물관 예약 화면, 귀국 항공권 화면.</li>
+          <li>여권 3권. 유효기간은 체류보다 길게. 자연사 박물관 입장 때도 필요해요.</li>
+          <li>아이 상비약, 여벌 옷, 보조배터리, 수영복(소주 호텔 수영장).</li>
+          <li>소주 1박용 작은 가방. 큰 캐리어는 상하이 호텔에 맡길지 미리 확인.</li>
+          <li>디즈니 티켓, 소주 기차표(12/30·12/31), 자연사 박물관 예약 화면, 항공권 화면.</li>
           <li>숙소 주소 중국어로 캡처. 디디에 붙여 넣기.</li>
         </ul>
       </div>
       <div class="card credits">
         <b style="color:var(--sub);font-size:12px">사진 출처 · Wikimedia Commons</b><br>
-        예원 <a href="https://commons.wikimedia.org/wiki/File:Yu_Garden_Shanghai_November_2017_002.jpg" rel="noopener">King of Hearts · CC BY-SA 4.0</a><br>
         디즈니 성 <a href="https://commons.wikimedia.org/wiki/File:Enchanted_Storybook_Castle_(125424).jpg" rel="noopener">Riku Lu · CC0</a><br>
         졸정원 <a href="https://commons.wikimedia.org/wiki/File:Humble_Administrator%27s_Garden_Suzhou_November_2017_006.jpg" rel="noopener">King of Hearts · CC BY-SA 4.0</a><br>
         평강로 <a href="https://commons.wikimedia.org/wiki/File:A_stone_arch_bridge_in_Pingjiang_Road,_Suzhou.jpg" rel="noopener">kevinmcgill · CC BY-SA 2.0</a><br>
@@ -402,20 +564,21 @@ li{margin:4px 0}
         임시정부 청사 <a href="https://commons.wikimedia.org/wiki/File:Entrance_wall_of_Provisional_Government_of_ROK_in_Shanghai.JPG" rel="noopener">Ericmetro · CC BY-SA 3.0</a><br>
         <span>크기를 줄이고 일부 잘라서 썼어요. 각 라이선스: CC BY-SA 4.0 / 3.0 / 2.0, CC0.</span>
       </div>
-      <p class="foot">이코노미만 정리했어요. 항공은 김포–홍차오 OZ3615·OZ3625(아시아나 동계 스케줄 공지 기준)로 바꿨고, 마일리지·세금·좌석은 다시 조회해야 해요. 아직 발권하지 않았어요. 고속철 시간은 상하이 홍차오–쑤저우역 일반 소요고, 당일 시각표에서 다시 고르면 됩니다.</p>
+      <p class="foot">항공은 대한항공 김포–홍차오 KE2057·KE2058 기준이에요. 도착 시각은 공개 운항 정보 기준이라 항공권에서 다시 확인해요. 고속철 시간은 상하이 홍차오–소주 일반 소요고, 당일 시각표에서 고르면 됩니다. 디디 소요 시간은 교통 상황에 따라 달라져요.</p>
     </div>
   </section>
 </main>
 <div class="bar">
   <div class="barin">
-    <div><b>김포 → 홍차오</b><span>OZ3615 · OZ3625</span></div>
-    <div style="text-align:right"><b>마일·세금</b><span>재조회 필요</span></div>
+    <div><b>김포 → 홍차오</b><span>KE2057 · KE2058</span></div>
+    <div style="text-align:right"><b id="dday2">D-10</b><span>12/28 출발</span></div>
   </div>
 </div>
 <script>
-(function(){var e=document.getElementById("dday");if(!e)return;
-var t=new Date(2026,11,28),n=new Date();n=new Date(n.getFullYear(),n.getMonth(),n.getDate());
-var d=Math.round((t-n)/864e5);e.textContent=d>0?"출발까지 D-"+d:d===0?"오늘 출발":"여행 중 또는 다녀왔어요";})();
-</script>
+(function(){var t=new Date(2026,11,28),n=new Date();n=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+var d=Math.round((t-n)/864e5);var s=d>0?"출발까지 D-"+d:d===0?"오늘 출발":"여행 중 또는 다녀왔어요";
+var e=document.getElementById("dday");if(e)e.textContent=s;
+var e2=document.getElementById("dday2");if(e2)e2.textContent=d>0?"D-"+d:d===0?"D-day":"완료";})();
+<\/script>
 </body>
 </html>
