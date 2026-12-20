@@ -259,6 +259,7 @@ ul.checklist input:checked~.cktxt{color:var(--g500);text-decoration:line-through
 /* reveal: content visible by default; only animates transform when JS marks it */
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
+@media(min-width:1100px){.ov{min-width:0}}
 @media(max-width:1099px){
   .hint{display:inline-block}
   .ov tbody th,.ov thead th:first-child,table.bk td:first-child,table.bk thead th:first-child{box-shadow:6px 0 10px -8px rgba(25,31,40,.18)}
@@ -295,6 +296,38 @@ ul.checklist input:checked~.cktxt{color:var(--g500);text-decoration:line-through
 @media(max-width:420px){.hinfo>div{grid-template-columns:68px 1fr}.stat{padding:16px 12px 14px}.stat b{font-size:15.5px}}
 @media(max-width:360px){.stat{padding:14px 10px 12px}.stat b{font-size:14.5px}}
 @media(max-width:380px){.wrap,.wide{width:calc(100% - 32px)}.hero-card{padding:22px 18px 20px}.card{padding:20px 18px}}
+/* weather */
+.ov col.cd{width:auto}
+.wxth{display:block;font-weight:600;font-size:11px;color:var(--g500);margin-top:3px;line-height:1.35;white-space:normal}
+.ov td.wxc{background:#fff}
+.wx{display:flex;flex-direction:column;gap:6px;min-width:0}
+.wxplace{font-size:11.5px;font-weight:700;color:var(--g500)}
+.wxtop{display:flex;align-items:center;gap:6px}
+.wxi{width:26px;height:26px;flex:0 0 auto}
+.wxlab{font-size:14px;font-weight:800;color:var(--g900);letter-spacing:-.02em}
+.wxtemp{display:flex;align-items:baseline;gap:4px;font-weight:800;font-size:17px;letter-spacing:-.03em;line-height:1.2}
+.wxtemp .lo,.wxpill .lo{color:var(--blue)}
+.wxtemp .hi,.wxpill .hi{color:#F04452}
+.wxtemp .sl{color:var(--g400);font-weight:600;font-size:14px}
+.wxbar{position:relative;height:8px;border-radius:999px;background:var(--g100);overflow:hidden}
+.wxbar i{position:absolute;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#3182F6 0%,#8FB8F9 40%,#FFB38A 75%,#F04452 100%)}
+.wxbadges{display:flex;flex-wrap:wrap;gap:4px}
+.wxb{display:inline-block;background:var(--g100);color:var(--g700);border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.wxb.hi{background:var(--blue-soft);color:var(--blue)}
+.wxb.gray{color:var(--g600);font-weight:600}
+.wxfeel{font-size:11.5px;color:var(--g500);font-weight:600}
+.wxsz{background:var(--green-soft);color:var(--g800);border-radius:10px;padding:5px 8px;font-size:11.5px;font-weight:600;line-height:1.45}
+.wxsz b{color:var(--green)!important;font-weight:800}
+.wxnote{font-size:12.5px;color:var(--g600);line-height:1.7;margin:10px 4px 0;word-break:keep-all}
+.wxnote b{color:var(--g800)}
+.wxpill{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;margin-left:auto;background:var(--g50);border:1px solid var(--g100);border-radius:999px;padding:5px 11px 5px 8px;font-size:13px;font-weight:700;color:var(--g800);white-space:nowrap}
+.wxpill .wxi{width:20px;height:20px}
+.wxpill b{color:var(--g900);font-weight:800}
+.wxpill .pp{color:var(--g500);font-weight:600;font-size:12px;margin-left:3px}
+.wxpill .psz{flex-basis:100%;text-align:right;color:var(--green);font-size:11.5px;font-weight:700}
+.dayhead{flex-wrap:wrap}
+@media(max-width:760px){.wxpill{margin-left:0;flex-basis:100%;justify-content:flex-start;align-self:flex-start;width:auto}.wxpill .psz{flex-basis:auto;text-align:left;margin-left:4px}}
+@media(max-width:560px){.wxtemp{font-size:16px}}
 </style>
 </head>
 <body>
@@ -347,7 +380,7 @@ ul.checklist input:checked~.cktxt{color:var(--g500);text-decoration:line-through
       <div class="ovcard">
         <div class="ovscroll" tabindex="0" aria-label="4박 5일 가로 일정표, 옆으로 스크롤">
           <table class="ov">
-            <colgroup><col class="c0"><col><col><col><col><col></colgroup>
+            <colgroup><col class="c0"><col class="cd"><col class="cd"><col class="cd"><col class="cd"><col class="cd"></colgroup>
             <thead>
               <tr>
                 <th scope="col">구분</th>
@@ -359,6 +392,14 @@ ul.checklist input:checked~.cktxt{color:var(--g500);text-decoration:line-through
               </tr>
             </thead>
             <tbody>
+              <tr class="wxrow">
+                <th scope="row">예상 날씨<small class="wxth">상하이 기준<br><span class="nw">최저 / 최고</span></small></th>
+                <td class="wxc"><div class="wx"><div class="wxtop"><svg class="wxi" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 24.5h13.2a5.3 5.3 0 0 0 .9-10.5 7.6 7.6 0 0 0-14.6-1.6A6.1 6.1 0 0 0 9.5 24.5z" fill="#B0B8C1"/></svg><b class="wxlab">흐림</b></div><div class="wxtemp"><span class="lo">−0.4°</span><span class="sl">/</span><span class="hi">9.8°</span></div><div class="wxbar" aria-hidden="true"><i style="left:13.0%;width:63.4%"></i></div><div class="wxbadges"><span class="wxb">강수 0%</span><span class="wxb gray">바람 8.6km/h</span></div><span class="wxfeel">체감 −3.3° ~ 6.9°</span></div></td>
+                <td class="wxc"><div class="wx"><div class="wxtop"><svg class="wxi" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 24.5h13.2a5.3 5.3 0 0 0 .9-10.5 7.6 7.6 0 0 0-14.6-1.6A6.1 6.1 0 0 0 9.5 24.5z" fill="#B0B8C1"/></svg><b class="wxlab">흐림</b></div><div class="wxtemp"><span class="lo">2.4°</span><span class="sl">/</span><span class="hi">9.0°</span></div><div class="wxbar" aria-hidden="true"><i style="left:30.4%;width:41.0%"></i></div><div class="wxbadges"><span class="wxb">강수 6%</span><span class="wxb gray">바람 9.2km/h</span></div><span class="wxfeel">체감 −0.7° ~ 5.9°</span></div></td>
+                <td class="wxc"><div class="wx"><span class="wxplace">상하이 → 소주</span><div class="wxtop"><svg class="wxi" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 21h13.2a5.3 5.3 0 0 0 .9-10.5 7.6 7.6 0 0 0-14.6-1.6A6.1 6.1 0 0 0 9.5 21z" fill="#B0B8C1"/><g stroke="#3182F6" stroke-width="2.2" stroke-linecap="round"><path d="M11 24.5l-1 3"/><path d="M16.5 24.5l-1 3"/><path d="M22 24.5l-1 3"/></g></svg><b class="wxlab">약한 이슬비</b></div><div class="wxtemp"><span class="lo">6.4°</span><span class="sl">/</span><span class="hi">12.7°</span></div><div class="wxbar" aria-hidden="true"><i style="left:55.3%;width:39.1%"></i></div><div class="wxbadges"><span class="wxb">강수 10%</span><span class="wxb gray">바람 7.3km/h</span></div><span class="wxfeel">체감 4.1° ~ 12.7°</span><div class="wxsz"><b>소주</b> 약한 이슬비 5.2° / 13.6° · 강수 8%</div></div></td>
+                <td class="wxc"><div class="wx"><span class="wxplace">소주 → 상하이</span><div class="wxtop"><svg class="wxi" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 24.5h13.2a5.3 5.3 0 0 0 .9-10.5 7.6 7.6 0 0 0-14.6-1.6A6.1 6.1 0 0 0 9.5 24.5z" fill="#B0B8C1"/></svg><b class="wxlab">흐림</b></div><div class="wxtemp"><span class="lo">3.1°</span><span class="sl">/</span><span class="hi">11.2°</span></div><div class="wxbar" aria-hidden="true"><i style="left:34.8%;width:50.3%"></i></div><div class="wxbadges"><span class="wxb">강수 3%</span><span class="wxb gray">바람 11.2km/h</span></div><span class="wxfeel">체감 1.9° ~ 10.0°</span><div class="wxsz"><b>소주</b> 약한 이슬비 3.8° / 10.2° · 강수 2%</div></div></td>
+                <td class="wxc"><div class="wx"><div class="wxtop"><svg class="wxi" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 24.5h13.2a5.3 5.3 0 0 0 .9-10.5 7.6 7.6 0 0 0-14.6-1.6A6.1 6.1 0 0 0 9.5 24.5z" fill="#B0B8C1"/></svg><b class="wxlab">흐림</b></div><div class="wxtemp"><span class="lo">−2.5°</span><span class="sl">/</span><span class="hi">11.9°</span></div><div class="wxbar" aria-hidden="true"><i style="left:0.0%;width:89.4%"></i></div><div class="wxbadges"><span class="wxb">강수 2%</span><span class="wxb gray">바람 18.7km/h</span></div><span class="wxfeel">체감 −6.3° ~ 6.9°</span></div></td>
+              </tr>
               <tr>
                 <th scope="row">핵심 테마</th>
                 <td class="theme">오전 도착 &amp; 상하이 자연사 박물관</td>
@@ -411,6 +452,8 @@ ul.checklist input:checked~.cktxt{color:var(--g500);text-decoration:line-through
           </table>
         </div>
       </div>
+        <p class="wxnote"><b>예상 날씨</b> · Open-Meteo 예보(상하이·소주), <b>2026.12.21 KST 기준</b>. 7~11일 뒤 중기 예보라 출발 2~3일 전(12/25~26)에 다시 확인해 주세요. 온도 막대는 닷새 전체 범위(−2.5°~13.6°) 안에서의 위치예요.<br>
+        예보대로면 닷새 모두 강수 확률이 10% 이하로 낮아요. 다만 아침·밤 최저는 −2.5°~6.4°, 체감 최저는 12/28 −3.3°, 1/1 −6.3°로 쌀쌀하니 패딩·장갑처럼 두꺼운 겉옷과 아침저녁용 겹쳐 입을 옷을 챙기고, 12/30(약한 이슬비 예보, 강수 10%)엔 접이식 우산이 있으면 좋아요.</p>
     </div>
   </section>
 
@@ -497,7 +540,7 @@ ul.checklist input:checked~.cktxt{color:var(--g500);text-decoration:line-through
       <h2>닷새</h2>
       <p class="lead">상하이는 아티즌 해비타트 홍차오 상하이(12/28~30 2박, 12/31~1/1 1박), 소주는 인터컨티넨탈 쑤저우(12/30~31 1박)에 묵어요. 호텔은 홍차오공항 T1까지 디디로 약 10~15분, 홍차오역까지 약 15~20분이라 도착·기차·귀국 동선이 짧아요.</p>
       <div class="card day">
-        <div class="dayhead"><div class="date">12.28<small>월 · 도착·박물관</small></div><strong>오전 도착, 오후는 상하이 자연사 박물관.</strong></div>
+        <div class="dayhead"><div class="date">12.28<small>월 · 도착·박물관</small></div><strong>오전 도착, 오후는 상하이 자연사 박물관.</strong><span class="wxpill" title="상하이 예상 날씨"><svg class="wxi" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 24.5h13.2a5.3 5.3 0 0 0 .9-10.5 7.6 7.6 0 0 0-14.6-1.6A6.1 6.1 0 0 0 9.5 24.5z" fill="#B0B8C1"/></svg><b>흐림</b> <span class="lo">−0.4°</span>/<span class="hi">9.8°</span> <span class="pp">강수 0%</span></span></div>
         <figure class="photo"><img src="assets/img/pvg.webp" alt="공항" loading="lazy" decoding="async" width="1200" height="800"><figcaption>공항 · Wikimedia Commons</figcaption></figure>
         <p class="label">랜드마크</p>
         <div class="chips"><span class="chip">상하이 자연사 박물관</span><span class="chip">홍췐루 · 万象城</span><span class="chip">게살국수</span></div>
@@ -511,7 +554,7 @@ ul.checklist input:checked~.cktxt{color:var(--g500);text-decoration:line-through
         </ul>
       </div>
       <div class="card day">
-        <div class="dayhead"><div class="date">12.29<small>화 · 디즈니</small></div><strong>상하이 디즈니랜드 하루.</strong></div>
+        <div class="dayhead"><div class="date">12.29<small>화 · 디즈니</small></div><strong>상하이 디즈니랜드 하루.</strong><span class="wxpill" title="상하이 예상 날씨"><svg class="wxi" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 24.5h13.2a5.3 5.3 0 0 0 .9-10.5 7.6 7.6 0 0 0-14.6-1.6A6.1 6.1 0 0 0 9.5 24.5z" fill="#B0B8C1"/></svg><b>흐림</b> <span class="lo">2.4°</span>/<span class="hi">9.0°</span> <span class="pp">강수 6%</span></span></div>
         <figure class="photo"><img src="assets/img/disney.webp" alt="상하이 디즈니랜드의 이야기 성" loading="lazy" decoding="async" width="1200" height="800"><figcaption>상하이 디즈니랜드 성 · 사진 Riku Lu, CC0</figcaption></figure>
         <p class="label">랜드마크</p>
         <div class="chips"><span class="chip">상하이 디즈니랜드</span><span class="chip">인챈티드 스토리북 캐슬</span></div>
@@ -524,7 +567,7 @@ ul.checklist input:checked~.cktxt{color:var(--g500);text-decoration:line-through
         </ul>
       </div>
       <div class="card day">
-        <div class="dayhead"><div class="date">12.30<small>수 · 소주 1박</small></div><strong>소주로 가서 졸정원 중심의 쑤저우 원림, 인터컨티넨탈 쑤저우 1박.</strong></div>
+        <div class="dayhead"><div class="date">12.30<small>수 · 소주 1박</small></div><strong>소주로 가서 졸정원 중심의 쑤저우 원림, 인터컨티넨탈 쑤저우 1박.</strong><span class="wxpill" title="상하이 예상 날씨"><svg class="wxi" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 21h13.2a5.3 5.3 0 0 0 .9-10.5 7.6 7.6 0 0 0-14.6-1.6A6.1 6.1 0 0 0 9.5 21z" fill="#B0B8C1"/><g stroke="#3182F6" stroke-width="2.2" stroke-linecap="round"><path d="M11 24.5l-1 3"/><path d="M16.5 24.5l-1 3"/><path d="M22 24.5l-1 3"/></g></svg><b>약한 이슬비</b> <span class="lo">6.4°</span>/<span class="hi">12.7°</span> <span class="pp">강수 10%</span><span class="psz">소주 약한 이슬비 5.2°/13.6°</span></span></div>
         <figure class="photo two"><img src="assets/img/zhuozheng.webp" alt="쑤저우 졸정원" loading="lazy" decoding="async" width="1200" height="800"><img src="assets/img/pingjiang.webp" alt="쑤저우 평강로 운하와 돌다리" loading="lazy" decoding="async" width="1200" height="800"><figcaption>졸정원 · King of Hearts, CC BY-SA 4.0 / 평강로 · kevinmcgill, CC BY-SA 2.0</figcaption></figure>
         <p class="label">랜드마크</p>
         <div class="chips"><span class="chip">졸정원</span><span class="chip">평강로</span><span class="chip">진지후(金鸡湖)</span><span class="chip">苏州洲际酒店</span></div>
@@ -538,7 +581,7 @@ ul.checklist input:checked~.cktxt{color:var(--g500);text-decoration:line-through
         </ul>
       </div>
       <div class="card day">
-        <div class="dayhead"><div class="date">12.31<small>목 · 복귀·과학기술관</small></div><strong>소주에서 여유 있게, 상하이로 돌아와 과학기술관과 사우나.</strong></div>
+        <div class="dayhead"><div class="date">12.31<small>목 · 복귀·과학기술관</small></div><strong>소주에서 여유 있게, 상하이로 돌아와 과학기술관과 사우나.</strong><span class="wxpill" title="상하이 예상 날씨"><svg class="wxi" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 24.5h13.2a5.3 5.3 0 0 0 .9-10.5 7.6 7.6 0 0 0-14.6-1.6A6.1 6.1 0 0 0 9.5 24.5z" fill="#B0B8C1"/></svg><b>흐림</b> <span class="lo">3.1°</span>/<span class="hi">11.2°</span> <span class="pp">강수 3%</span><span class="psz">소주 약한 이슬비 3.8°/10.2°</span></span></div>
         <p class="label">랜드마크</p>
         <div class="chips"><span class="chip">진지후</span><span class="chip">상하이 과학기술관</span><span class="chip">上海科技馆</span><span class="chip">사우나</span></div>
         <p class="label">핵심 포인트</p>
@@ -554,7 +597,7 @@ ul.checklist input:checked~.cktxt{color:var(--g500);text-decoration:line-through
         </ul>
       </div>
       <div class="card day">
-        <div class="dayhead"><div class="date">1.1<small>금 · 귀국</small></div><strong>10:55 출발. 아침은 짧게.</strong></div>
+        <div class="dayhead"><div class="date">1.1<small>금 · 귀국</small></div><strong>10:55 출발. 아침은 짧게.</strong><span class="wxpill" title="상하이 예상 날씨"><svg class="wxi" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 24.5h13.2a5.3 5.3 0 0 0 .9-10.5 7.6 7.6 0 0 0-14.6-1.6A6.1 6.1 0 0 0 9.5 24.5z" fill="#B0B8C1"/></svg><b>흐림</b> <span class="lo">−2.5°</span>/<span class="hi">11.9°</span> <span class="pp">강수 2%</span></span></div>
         <p class="label">랜드마크</p>
         <div class="chips"><span class="chip">또우장</span><span class="chip">홍차오공항 T1</span></div>
         <p class="label">핵심 포인트</p>
