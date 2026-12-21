@@ -328,6 +328,13 @@ ul.checklist input:checked~.cktxt{color:var(--g500);text-decoration:line-through
 .dayhead{flex-wrap:wrap}
 @media(max-width:760px){.wxpill{margin-left:0;flex-basis:100%;justify-content:flex-start;align-self:flex-start;width:auto}.wxpill .psz{flex-basis:auto;text-align:left;margin-left:4px}}
 @media(max-width:560px){.wxtemp{font-size:16px}}
+.wbcard{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow);padding:22px 22px 18px;margin:0}
+.wbcard h2{margin:0 0 4px}
+.wbcard .lead{margin:0 0 14px}
+.wbcard a.wbimg{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--g200, #e5e8eb);background:#fff}
+.wbcard a.wbimg img{display:block;width:100%;height:auto}
+.wbcard .wbcap{font-size:12.5px;color:var(--g500);margin:10px 2px 0}
+@media (max-width:600px){.wbcard{padding:16px 12px 14px}.wbcard a.wbimg{border-radius:12px}.wbcard .wbhint{display:inline}}
 </style>
 </head>
 <body>
@@ -369,7 +376,21 @@ ul.checklist input:checked~.cktxt{color:var(--g500);text-decoration:line-through
 </header>
 
 <main>
-  <section id="overview">
+  <section id="whiteboard">
+  <div class="wide">
+    <div class="wbcard">
+      <span class="sec-label">한눈에</span>
+      <h2>🗺️ 한눈에 보는 상하이·소주 4박 5일 일정표</h2>
+      <p class="lead">화이트보드 두들 스타일로 그린 닷새 일정이에요. 그림을 누르면 크게 볼 수 있어요.</p>
+      <a class="wbimg" href="assets/img/schedule-whiteboard.png" target="_blank" rel="noopener" aria-label="상하이·소주 4박 5일 일정표 인포그래픽 크게 보기">
+        <img src="assets/img/schedule-whiteboard.png" alt="화이트보드 두들 스타일 상하이·소주 4박 5일 가족 여행 일정표 (12/28~1/1). Day 1 12/28 자연사 박물관, Day 2 12/29 07:00 사우나·14:00 디즈니랜드, Day 3 12/30 소주 고속철·졸정원·평강로, Day 4 12/31 상하이 복귀·과학기술관·사우나, Day 5 1/1 KE2058 귀국" width="1536" height="1024" decoding="async">
+      </a>
+      <p class="wbcap">이미지를 누르면 원본 크기로 열려요.</p>
+    </div>
+  </div>
+</section>
+
+<section id="overview">
     <div class="wide">
       <span class="sec-label">한눈에</span>
       <div class="ovhead">
